@@ -56,7 +56,7 @@ The orchestrator routes here when the user wants an implementation contract for 
 
 ## Tools required
 
-Backing MCP tools — `figma.read` → the `figma` server's `get_variable_defs` / `get_design_context`; `figma.write` → `use_figma` (Plugin API execution). Knowledge comes from the `dss-library` server's `list_knowledge` / `get_knowledge`.
+Backing MCP tools — knowledge comes from the `dss-library` server (`list_knowledge`, `get_knowledge`). Figma work goes through whichever Figma MCP server the user has connected, remote or local Dev Mode: `figma.read` → `get_variable_defs` / `get_design_context`; `figma.write` → `use_figma`. If no Figma server responds, fall back to Mode B.
 
 - `figma.read` — read variables and resolve the full alias chain to raw values (Mode A). No write.
 - Serialization and the four-block contract are the model's own output over the loaded knowledge — no tool.

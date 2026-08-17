@@ -49,7 +49,7 @@ None of its own. The only user interaction this skill owns is the **confirmation
 
 ## Tools required
 
-Backing MCP tools — `figma.read` → the `figma` server's `get_variable_defs` / `get_design_context`; `figma.write` → `use_figma` (Plugin API execution). Knowledge comes from the `dss-library` server's `list_knowledge` / `get_knowledge`.
+Backing MCP tools — knowledge comes from the `dss-library` server (`list_knowledge`, `get_knowledge`). Figma work goes through whichever Figma MCP server the user has connected, remote or local Dev Mode: `figma.read` → `get_variable_defs` / `get_design_context`; `figma.write` → `use_figma`. If no Figma server responds, fall back to Mode B.
 
 - `figma.read` — verify current state / avoid clobbering (step 1).
 - `figma.write` — commit the reviewed change set (step 3).

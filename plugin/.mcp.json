@@ -3,10 +3,6 @@
     "dss-library": {
       "type": "http",
       "url": "https://my.designsystems.surf/mcp"
-    },
-    "figma": {
-      "type": "http",
-      "url": "http://127.0.0.1:3845/mcp"
     }
   }
 }

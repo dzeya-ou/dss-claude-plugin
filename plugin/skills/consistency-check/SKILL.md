@@ -53,7 +53,7 @@ The orchestrator routes here when the user wants to know whether layers agree ac
 
 ## Tools required
 
-Backing MCP tools — `figma.read` → the `figma` server's `get_variable_defs` / `get_design_context`; `figma.write` → `use_figma` (Plugin API execution). Knowledge comes from the `dss-library` server's `list_knowledge` / `get_knowledge`.
+Backing MCP tools — knowledge comes from the `dss-library` server (`list_knowledge`, `get_knowledge`). Figma work goes through whichever Figma MCP server the user has connected, remote or local Dev Mode: `figma.read` → `get_variable_defs` / `get_design_context`; `figma.write` → `use_figma`. If no Figma server responds, fall back to Mode B.
 
 - `figma.read` — read the layers in scope and resolve alias chains (Mode A).
 - Cross-layer comparison is the model's own reasoning over the loaded knowledge — no tool.

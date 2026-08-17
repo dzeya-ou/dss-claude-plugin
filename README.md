@@ -14,12 +14,21 @@ It works from the DSS Foundation methodology, not from generic design-token advi
 
 - **Claude Code.** The plugin format is specific to it. On claude.ai or Claude Desktop, add the MCP server as a connector instead — you get the same methodology, without the guided workflows.
 - **An active Design Systems Surf purchase.** Any Foundation product, the Foundation Stack, or DSS Pro. What you own decides which layers the plugin can work on.
-- **Figma Desktop** — optional. Without it the plugin still works: you paste your token values, and it returns text and code you apply yourself.
+- **A Figma MCP server** — optional, and worth understanding before you start:
+
+  ```
+  /plugin marketplace add anthropics/claude-plugins
+  /plugin install figma@claude-plugins
+  ```
+
+  Figma runs two servers. The **remote** one (`mcp.figma.com`, what the plugin above installs) can both read and write, so it is the one you want if you expect tokens written into your file. The **local Dev Mode** server that Figma Desktop binds is read-only — it can audit and export a foundation, but not build one.
+
+  Without either, everything still works: you paste your token values and get text and code back to apply yourself.
 
 ## Install
 
 ```
-/plugin marketplace add dzeya/dss-plugin
+/plugin marketplace add exymax/dss-claude-plugin
 /plugin install dss-foundations@design-systems-surf
 ```
 
@@ -72,7 +81,7 @@ Four rules hold across every capability:
 
 **A layer says you are not entitled.** Expected if you bought individual Foundations. The Foundation Stack and DSS Pro unlock every layer.
 
-**Figma writes fail.** Figma Desktop must be running with the file open, and its MCP server enabled. Without it the plugin falls back to pasted values automatically.
+**Figma writes fail.** The local Dev Mode server cannot write — it exposes read tools only. Writing tokens into a file needs the remote Figma server (`mcp.figma.com`), which is what the official Figma plugin installs. Without any Figma server the plugin falls back to pasted values automatically, so nothing is blocked, it just becomes manual.
 
 **Answers look generic.** They should never be. If the plugin answers a methodology question without loading the documentation first, that is a bug — please report it.
 

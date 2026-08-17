@@ -30,6 +30,26 @@ The methodology lives behind the `dss-library` MCP server, gated by the user's p
 
 Do not re-fetch a slug already loaded in this session; it is in context, and the docs are large.
 
+## Figma capability check (before routing to anything that writes)
+
+This plugin does not ship a Figma server — the user brings their own, and the two Figma servers are not equivalent:
+
+- **Remote** (`mcp.figma.com`) exposes `use_figma` and can write tokens into a file.
+- **Local Dev Mode** (`127.0.0.1:3845`) is read-only. It has `get_variable_defs` and `get_design_context` but no write tool at all.
+
+Before routing to UC-2, UC-4, UC-5 or `write-to-figma`, check which Figma tools are actually available:
+
+- `use_figma` present → Mode A, writes are possible.
+- Only read tools present → say plainly that the connected Figma server cannot write, offer to continue in Mode B (the user applies the output by hand), and mention that the remote server enables writing:
+  ```
+  /plugin marketplace add anthropics/claude-plugins
+  /plugin install figma@claude-plugins
+  ```
+  You cannot run those commands yourself — the user runs them, then restarts the session.
+- No Figma tools at all → Mode B, no need to mention Figma unless the user asks.
+
+Never announce that tokens were written when only read tools were available.
+
 ## Global rules (apply to every skill, every turn)
 
 1. **Never estimate or invent a value.** If a token value, brand input, or context is missing — ask. This is the core operating rule inherited from the Foundation products.
