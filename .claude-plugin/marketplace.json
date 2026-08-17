@@ -1,0 +1,15 @@
+{
+  "name": "design-systems-surf",
+  "owner": {
+    "name": "Design Systems Surf",
+    "email": "hey@designsystems.surf",
+    "url": "https://designsystems.surf"
+  },
+  "plugins": [
+    {
+      "name": "dss-foundations",
+      "source": "./plugin",
+      "description": "Build, audit, migrate, and maintain design-system foundation tokens across 8 layers, using the DSS methodology. Requires an active Design Systems Surf entitlement."
+    }
+  ]
+}
