@@ -29,7 +29,7 @@ It works from the DSS Foundation methodology, not from generic design-token advi
 
 ```
 /plugin marketplace add exymax/dss-claude-plugin
-/plugin install dss-foundations@design-systems-surf
+/plugin install dss-foundations@dss-claude-plugin
 ```
 
 On first use Claude will ask to connect the `dss-library` server. It opens a browser, you enter **the email address you bought with**, and confirm the code sent to it. That is the whole setup — no API keys, no configuration files.
@@ -88,7 +88,7 @@ Four rules hold across every capability:
 ## Updating
 
 ```
-/plugin marketplace update design-systems-surf
+/plugin marketplace update dss-claude-plugin
 ```
 
 Methodology updates arrive on their own — it is served, not bundled, so you always get the current version.
