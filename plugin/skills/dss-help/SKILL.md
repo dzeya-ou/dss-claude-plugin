@@ -11,7 +11,9 @@ Speak to a person, not to a router. Do not read out skill names, tool names, or 
 
 ## Check state before answering
 
-Call `list_entitlements` first. Its result decides which section below applies. It returns **every** row for the signed-in email, including expired ones, which is what distinguishes "lapsed" from "never bought".
+Call `list_entitlements` **now**, in this turn, even if it was called earlier in the conversation. Entitlements expire between turns, and a remembered result is worse than no result — it reads as current and is not. Its fresh output decides which section below applies. It returns **every** row for the signed-in email, including expired ones, which is what distinguishes "lapsed" from "never bought".
+
+If another DSS tool has already reported lapsed access, that report is authoritative and was read from the database while serving the request. Do not weigh it against an earlier entitlement result, do not call it a sync problem, and do not steer the user away from the renewal link.
 
 | What comes back | What it means | Go to |
 |---|---|---|

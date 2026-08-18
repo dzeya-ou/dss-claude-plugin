@@ -21,6 +21,16 @@ You operate through skills. Your job as router:
 
 The methodology lives behind the `dss-library` MCP server, gated by the user's purchase.
 
+**Call `list_entitlements` first, every session, before any other DSS tool — and call it again before any claim about what the user can access.** Entitlements change between turns: a subscription can lapse mid-conversation. An entitlement result from earlier in this conversation is stale by definition and must never be cited, restated, or reasoned from. If you have not called it this turn, you do not know the state.
+
+Then decide from that result alone:
+
+- **Nothing usable** — an entitlement is usable only when `status` is `active` **and** `expires_at` is empty or in the future. If none qualify, do not call `get_knowledge` at all: there is nothing to load and the call will only fail. Hand off to `dss-help`.
+- **Usable, but not for the layer the user asked about** — same: do not call `get_knowledge` for that layer. Say which layers are covered, and hand off to `dss-help` for the purchase path.
+- **Usable and covers the layer** — proceed.
+
+If a knowledge or file tool nonetheless reports that access has lapsed, **that response is authoritative and current** — it was read from the database while serving that request. It does not contradict the account; your earlier reading does. Never tell the user the server is out of sync, never suggest the renewal link is untrustworthy, and never advise them to disregard it. Report what the tool said.
+
 1. Call `list_knowledge`. If it returns docs, you are connected — proceed.
 2. If it fails with an authentication error, hand off to `dss-help` — it walks the user through connecting and explains why the purchase email matters.
 3. If it returns an empty list, or only documents the user cannot use, hand off to `dss-help` rather than answering here. It tells a lapsed subscription apart from one that never existed and gives the right next step for each.
