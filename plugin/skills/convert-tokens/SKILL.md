@@ -1,6 +1,6 @@
 ---
 name: convert-tokens
-description: Use when the user wants to convert or export a set of tokens between formats — Figma variables, CSS custom properties, Style Dictionary JSON, DTCG, iOS Swift, Android XML, or Kotlin Compose — without changing their meaning. Triggers include "convert these tokens to DTCG", "turn my CSS variables into Style Dictionary", "export my Figma variables as JSON", "give me these tokens as iOS Swift / Android XML". Parses the source into a neutral model, emits the target faithfully, and flags anything the target cannot represent. This is a bare format conversion — when the request is developer-facing ("give my devs the tokens as Swift", "handoff", "implementation contract"), use generate-handoff instead, which calls this skill internally.
+description: Use when the user wants to convert or export a set of tokens between formats — Figma variables, CSS custom properties, Style Dictionary JSON, DTCG, iOS Swift, Android XML, or Kotlin Compose — without changing their meaning. Triggers include "convert these tokens to DTCG", "turn my CSS variables into Style Dictionary", "export my Figma variables as JSON", "give me these tokens as iOS Swift / Android XML". Parses the source into a neutral model, emits the target faithfully, and flags anything the target cannot represent.
 ---
 
 # Convert Tokens

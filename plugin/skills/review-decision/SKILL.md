@@ -22,8 +22,9 @@ The orchestrator routes here when the user has a specific proposed change and wa
 **Load these before doing anything else.** Call `get_knowledge` with each slug below. If it is unavailable, tell the user the DSS methodology could not be loaded and stop — never answer from memory, and never substitute generic design-token advice for DSS methodology. Skip any slug already loaded this session.
 
 1. `products/{layer}` — the layer's customization protocol (safe / needs-review / breaks-the-system), usage rules, failure modes.
-2. `methodology/contrast-accessibility` — to name accessibility impact of the change.
-3. `methodology/token-naming` — to catch naming/aliasing consequences.
+2. `methodology/contrast-accessibility` — to name accessibility impact of the change. Compute the affected pairs from resolved values rather than asserting a ratio, and report the impact as information the user decides on (global rule 8) — a change that drops a pair below threshold is reported with the number, not blocked.
+3. `methodology/fit-and-defaults` — judge the change against the model and the layer's structural invariants, never against a reference configuration's counts.
+4. `methodology/token-naming` — to catch naming/aliasing consequences.
 
 ## Preconditions
 

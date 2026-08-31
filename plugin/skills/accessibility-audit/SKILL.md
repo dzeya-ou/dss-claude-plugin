@@ -23,6 +23,7 @@ The orchestrator routes here when the user asks whether a foundation layer is ac
 
 1. `methodology/contrast-accessibility` — the per-layer WCAG criteria and thresholds (always).
 2. `products/{layer}` — the target layer's token architecture, so values resolve to the right roles.
+3. `methodology/fit-and-defaults` — always: audit the system the user has, not the shape a template ships. A role count or scale size that differs from a reference configuration is never a finding. Every ratio is computed from resolved values, never asserted or carried forward (global rule 8), and the report ends at the user's decision — this skill never changes a token.
 
 ## Preconditions
 
@@ -54,7 +55,7 @@ The orchestrator routes here when the user asks whether a foundation layer is ac
 
 - **Per finding:** severity · WCAG criterion · token(s) · current value · required threshold · what breaks · how to fix.
 - **Summary:** count by severity (BLOCKER / WARNING / INFO).
-- **Recommendation:** one of FIX BLOCKERS / REVIEW WARNINGS / READY TO SHIP.
+- **Recommendation:** one of FIX BLOCKERS / REVIEW WARNINGS / READY TO SHIP — a recommendation against the WCAG thresholds, not a verdict on the product. Conformance target is the user's call (global rule 8); say what falls short and what it would take, then let them decide. Never imply a system must change, and never change one here.
 
 ## Tools required
 

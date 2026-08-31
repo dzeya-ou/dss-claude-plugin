@@ -22,7 +22,8 @@ The orchestrator routes here when the user wants to validate token names — the
 **Load these before doing anything else.** Call `get_knowledge` with each slug below. If it is unavailable, tell the user the DSS methodology could not be loaded and stop — never answer from memory, and never substitute generic design-token advice for DSS methodology. Skip any slug already loaded this session.
 
 1. `methodology/token-naming` — the numbered naming rules N-1…N-22 (casing, ordering, prefixes, namespacing, alias form) that every finding cites.
-2. `products/{layer}` — the layer's expected token roles and namespacing, so layer-specific names are judged correctly.
+2. `products/{layer}` — the layer's token roles and namespacing, so layer-specific names are judged correctly.
+3. `methodology/fit-and-defaults` — always: a system is judged against the **model**, never against a reference configuration's counts. The at-a-glance matrix in `methodology/foundation-audit` §3.0 records the DSS templates' shipped shape — read its counts as one worked example, not as an expected shape. Report structure that breaks the model; never report structure that merely differs from a template.
 
 ## Preconditions
 

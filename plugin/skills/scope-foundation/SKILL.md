@@ -21,7 +21,8 @@ The orchestrator routes here when the user is beginning a new design system and 
 
 **Load these before doing anything else.** Call `get_knowledge` with each slug below. If it is unavailable, tell the user the DSS methodology could not be loaded and stop — never answer from memory, and never substitute generic design-token advice for DSS methodology. Skip any slug already loaded this session.
 
-1. `foundation-model` — only. The family model: what each of the 8 layers controls and how the layers relate (dependencies, anchoring order).
+1. `foundation-model` — the family model: what each of the 8 layers controls and how the layers relate (dependencies, anchoring order).
+2. `methodology/fit-and-defaults` — so the plan is framed as a system derived from this product, not a template to be installed. Keep reference counts and template totals out of the plan entirely.
 
 ## Preconditions
 
@@ -49,7 +50,7 @@ The orchestrator routes here when the user is beginning a new design system and 
 
 ## Tools required
 
-This skill uses **no Figma tool** — the recommendation is the model's own reasoning over `foundation-model`, loaded via the `dss-library` server's `get_knowledge`.
+Backing MCP tools — knowledge comes from the `dss-library` server (`list_knowledge`, `get_knowledge`). Figma work goes through whichever Figma MCP server the user has connected, remote or local Dev Mode: `figma.read` → `get_variable_defs` / `get_design_context`; `figma.write` → `use_figma`. If no Figma server responds, fall back to Mode B.
 
 ## Output
 
@@ -60,6 +61,7 @@ This skill uses **no Figma tool** — the recommendation is the model's own reas
 
 - The user leaves with a clear, ordered plan and an obvious next step.
 - Recommendations reflect the stated product and platform, not a generic default.
+- The plan describes layers and sequence, never token counts or a template's shipped size.
 - The user can restate why the first layer comes first — the skill taught the sequencing, not just delivered it.
 
 ## Edge cases

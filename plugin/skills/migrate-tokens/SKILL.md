@@ -23,8 +23,9 @@ The orchestrator routes here when the user wants a scattered or non-conforming t
 
 1. `foundation-model` — always (token model, alias rule, primitive/semantic separation, modes, glossary).
 2. `products/{layer}` — the target layer's token architecture, naming, modes, usage rules, failure modes.
-3. `methodology/token-naming` — to name migrated tokens correctly.
-4. `methodology/foundation-audit` — the rules that define a correct structure to migrate toward.
+3. `methodology/fit-and-defaults` — always: a system is judged against the **model**, never against a reference configuration's counts. The at-a-glance matrix in `methodology/foundation-audit` §3.0 records the DSS templates' shipped shape — read its counts as one worked example, not as an expected shape. Report structure that breaks the model; never report structure that merely differs from a template.
+4. `methodology/token-naming` — to name migrated tokens correctly.
+5. `methodology/foundation-audit` — the rules that define a correct structure to migrate toward.
 
 ## Preconditions
 

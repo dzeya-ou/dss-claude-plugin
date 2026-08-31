@@ -73,6 +73,8 @@ Then continue with what they *can* do rather than ending on the pitch. Never aud
 
 For an entitled user asking what is available. Describe capabilities, not skills, and shape the list around what they own:
 
+**Decide why the system exists.** Before any tokens: the problem it solves, the outcomes it should move, who it serves, what is explicitly out of scope — sharpened and stress-tested, then written up as a portable Goals Record. This is the Define stage, and it is where a system that nobody adopts usually went wrong.
+
 **Plan a system.** Which of the eight layers to build and in what order, for their product and platform.
 
 **Build a layer.** Colour, typography, spacing, layout, radius, elevation, border or motion — generated to the methodology from their brand inputs, then written into their Figma file after they confirm.
@@ -94,6 +96,7 @@ The honest fallback. Work out which case it is:
 - **Adjacent to foundations** — near the token layer but not squarely on it. Name the closest capability and offer it, saying plainly what it will and will not cover.
 - **Component-level, product design, or application code** — outside the scope. Say so in one sentence, without apology, and say what the boundary is: this covers the foundation token layer, not what sits on top of it.
 - **A methodology question with no task behind it** — that is `methodology-qa`; hand it over rather than answering here, so the answer is grounded in the loaded documents.
+- **"We need a design system" with no stated problem** — that is the Define stage, not a build request. Hand to `define-goals` rather than asking which layer they want.
 - **Genuinely unclear** — ask one clarifying question. Which layer, or what they are trying to end up with. Do not enumerate options at them.
 
 Never invent a capability that does not exist, and never promise Figma writes without checking that a Figma server with `use_figma` is connected — the local Dev Mode server cannot write.

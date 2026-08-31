@@ -23,8 +23,9 @@ The orchestrator routes here when the user wants to know what is wrong with a fo
 
 1. `foundation-model` — always (token model, alias rule, modes, glossary).
 2. `products/{layer}` — the audited layer's token architecture, naming, modes, usage rules, failure modes.
-3. `methodology/foundation-audit` — the audit checklist and severity definitions (BLOCKER / WARNING / INFO).
-4. `methodology/token-naming` — to judge naming consistency.
+3. `methodology/fit-and-defaults` — always: a system is judged against the **model**, never against a reference configuration's counts. The at-a-glance matrix in `methodology/foundation-audit` §3.0 records the DSS templates' shipped shape — read its counts as one worked example, not as an expected shape. Report structure that breaks the model; never report structure that merely differs from a template.
+4. `methodology/foundation-audit` — the audit checklist and severity definitions (BLOCKER / WARNING / INFO).
+5. `methodology/token-naming` — to judge naming consistency.
 
 ## Preconditions
 
@@ -48,6 +49,8 @@ The orchestrator routes here when the user wants to know what is wrong with a fo
 1. **Read the current state.** Read variables and collections and resolve alias chains — Semantic → Primitive → Scale → raw (Mode A) — or parse the pasted values (Mode B). If a required value is missing, ask; never estimate.
 2. **Compare to methodology.** For each detected layer, check structure against `methodology/foundation-audit`: primitive/semantic separation, naming consistency, missing token roles, duplicates, broken aliases, missing modes.
 3. **Report.** Produce findings classified by severity (BLOCKER / WARNING / INFO). Each finding names the token, the rule it violates, why it matters, and how to fix it — specific, never generic advice. Explain the reasoning so the user learns the model.
+
+   **Severity comes from the catalog definition, not from how bad the finding feels.** A numbered check carries its catalog severity. A finding with no `[A-n]` code — a real defect the catalog doesn't enumerate — is graded against the §2 definitions: **BLOCKER** only where the token architecture, theming, or propagation actually breaks; **WARNING** where consistency degrades or the system will break under change; **INFO** where it is advisory or unverifiable. An intact alias chain that resolves and propagates correctly is not a BLOCKER, however wrong the resolved value looks.
 4. **Prioritize + route.** Summarize the biggest gaps, name the single most important thing to fix next, and offer the relevant handoff.
 
 ## Tools required
@@ -72,6 +75,9 @@ Backing MCP tools — knowledge comes from the `dss-library` server (`list_knowl
 
 ## Edge cases
 
+- **A-7 (missing required semantic role/group)** → applies to a family the user's *own* system declares but leaves incomplete — an intent family with `bg` but no `fg`, a role with one size defined and its sibling empty. It does **not** mean "fewer roles than the reference configuration." A system with four type roles is not missing three (global rule 7); check completeness within what exists, not against a template's list.
+  - **Not for cross-family symmetry.** Two families that cover different properties are not evidence of a gap: family X having a border token does not make family Y's missing border a finding. That is a grid, and a grid is a template wearing an `[A-7]` label. The test: can you point at something in the system that is broken, dangling, or unusable *right now*? If substantiating the gap requires asking the user whether some UI exists, it is a **question to ask**, not a WARNING to file — put it under open questions, not in the findings list, and don't let it carry a severity or a slot in the fix path.
+- **Contrast in a structural audit** → the scope boundary is real: this skill audits structure, `accessibility-audit` (UC-6) audits WCAG. But it is **all or nothing**. Volunteering a couple of ratios you happened to notice while resolving aliases is the worst option — the user reads it as "contrast was checked" and stops looking. Either stay structural and route to UC-6, or, if you surface any contrast observation at all, first sweep **every** resolved pair the system defines — every `fg.*` against every background it is valid on, every border that bounds a control, every focus token against the surfaces it must show on — and report every shortfall you find (global rule 8). A partial sweep that misses a foreground token while reporting two borders is a false all-clear.
 - **Broken alias chains** → split by target: an alias whose target is DELETED/dangling (the chain terminates before reaching a raw value) is a **BLOCKER [A-3]**; an alias whose target is merely UNREADABLE (it lives in an external/unpublished library) is **INFO (cannot verify)**. In both cases continue auditing the resolvable tokens.
 - **No detectable structure** (raw styles only) → report that this is closer to greenfield and route to `build-foundation-layer` (UC-2) or `fill-foundation-layer` (UC-5).
 - **Very large file** → audit the requested layer(s) first; state clearly what was and wasn't covered.

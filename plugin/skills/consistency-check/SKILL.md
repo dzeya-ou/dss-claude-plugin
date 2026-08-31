@@ -25,6 +25,7 @@ The orchestrator routes here when the user wants to know whether layers agree ac
 2. `products/{layer}` — one per layer in scope (each layer's architecture, naming, modes).
 3. `methodology/token-naming` — to judge naming-scheme uniformity across layers.
 4. `methodology/foundation-audit` — the cross-layer checks section (the invariants this skill applies).
+5. `methodology/fit-and-defaults` — always: a system is judged against the **model**, never against a reference configuration's counts. The at-a-glance matrix in `methodology/foundation-audit` §3.0 records the DSS templates' shipped shape — read its counts as one worked example, not as an expected shape. Report structure that breaks the model; never report structure that merely differs from a template.
 
 ## Preconditions
 
@@ -46,7 +47,14 @@ The orchestrator routes here when the user wants to know whether layers agree ac
 ## Procedure
 
 1. **Read all target layers.** Read variables/collections and resolve alias chains (Mode A), or parse the pasted values (Mode B). Never estimate a missing value — ask.
-2. **Check the cross-layer invariants** defined in `methodology/foundation-audit` §4 (Cross-Layer Consistency Checks). Run every check it lists — X-1 through X-n — using its severities as written. Do not work from a summary or from memory: the authoritative list lives in that document and grows over time.
+2. **Check the cross-layer invariants** from `methodology/foundation-audit`:
+
+   | Invariant | What it checks | Layers involved |
+   |---|---|---|
+   | Shared base unit | Spacing and layout resolve to the same base step (e.g. both on 8px) | spacing ↔ layout |
+   | Nested surfaces | Radius nesting and elevation/border surfaces stay coherent (inner radius ≤ outer, matched surface levels) | radius ↔ elevation ↔ border |
+   | Naming uniformity | Every layer uses one naming scheme (casing, primitive/semantic prefixes, namespacing) | all layers |
+   | Mode-coverage parity | Every layer supports the modes the system claims (dark, density, breakpoints) | all layers |
 
 3. **Report contradictions.** For each finding, name the exact offending token(s) on each side of the contradiction — the specific token names, never a glob like `shape.surface.*` — state the invariant it violates and cite the correct audit-rule ID from `methodology/foundation-audit`, explain why it matters, and give a recommended reconciliation. Respect declared intentional exceptions — do not flag them.
 4. **Route to reconciliation.** Summarize the biggest contradictions and hand off to `migrate-tokens` (UC-4) to reconcile them; never mutate anything here (this skill is read-only).

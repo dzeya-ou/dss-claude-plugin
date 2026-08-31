@@ -1,6 +1,6 @@
 ---
 name: decision-support
-description: Use when the user has a specific foundation architecture decision to make and wants it pressure-tested — "should this be a primitive or a semantic token", "how many steps should my type scale have", "which mode strategy should I use", "should my scale be linear or modular". Frames the options against methodology criteria, evaluates each with trade-offs, and recommends one with the reasoning and the conditions under which the other would be better. For add-vs-reuse-vs-deprecate questions about how the system should grow over time, use governance-advisor instead.
+description: Use when the user has a specific foundation architecture decision to make and wants it pressure-tested — "should this be a primitive or a semantic token", "how many steps should my type scale have", "which mode strategy should I use", "do I need a separate token for this or can I reuse one". Frames the options against methodology criteria, evaluates each with trade-offs, and recommends one with the reasoning and the conditions under which the other would be better.
 ---
 
 # Decision Support
