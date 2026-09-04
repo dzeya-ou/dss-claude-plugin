@@ -32,7 +32,7 @@ Say the methodology lives behind their Design Systems Surf account and the conne
 /mcp
 ```
 
-then pick `dss-foundations:dss-library` and follow the browser prompt. **They must use the email address they bought with** — that is what decides what they can see, and a different address is the single most common cause of an empty library.
+then pick `dss-foundations:design-systems-surf` and follow the browser prompt. **They must use the email address they bought with** — that is what decides what they can see, and a different address is the single most common cause of an empty library.
 
 You cannot authorise it for them. Do not attempt to, and do not offer to work around it — without the connection there is no methodology, and answering from general design-token knowledge would be worse than waiting.
 

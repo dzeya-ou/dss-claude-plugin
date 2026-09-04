@@ -59,7 +59,7 @@ Ask about the product and the existing system, never about the token set. A ques
 
 ## Tools required
 
-Backing MCP tools — knowledge comes from the `dss-library` server (`list_knowledge`, `get_knowledge`). Figma work goes through whichever Figma MCP server the user has connected, remote or local Dev Mode: `figma.read` → `get_variable_defs` / `get_design_context`; `figma.write` → `use_figma`. If no Figma server responds, fall back to Mode B.
+Backing MCP tools — knowledge comes from the `design-systems-surf` server (`list_knowledge`, `get_knowledge`). Figma work goes through whichever Figma MCP server the user has connected, remote or local Dev Mode: `figma.read` → `get_variable_defs` / `get_design_context`; `figma.write` → `use_figma`. If no Figma server responds, fall back to Mode B.
 
 - `figma.read` — extract alignment anchors from the existing layers (Mode A).
 - `figma.write` — create collections, variables, aliases, and example frames for the new layer (step 5).

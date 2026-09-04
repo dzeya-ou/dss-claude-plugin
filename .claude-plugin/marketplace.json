@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "dss-foundations",
+      "name": "design-systems-surf",
       "source": "./plugin",
       "description": "Build, audit, migrate, and maintain design-system foundation tokens across 8 layers, using the DSS methodology. Requires an active Design Systems Surf entitlement."
     }

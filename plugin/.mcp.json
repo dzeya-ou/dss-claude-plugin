@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "dss-library": {
+    "design-systems-surf": {
       "type": "http",
       "url": "https://my.designsystems.surf/mcp"
     }

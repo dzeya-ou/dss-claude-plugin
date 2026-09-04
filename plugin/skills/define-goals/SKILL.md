@@ -56,7 +56,7 @@ Four stages over the seven fields. Each stage teaches the reasoning, not just co
 
 ## Tools required
 
-Backing MCP tools — knowledge comes from the `dss-library` server (`list_knowledge`, `get_knowledge`). Figma work goes through whichever Figma MCP server the user has connected, remote or local Dev Mode: `figma.read` → `get_variable_defs` / `get_design_context`; `figma.write` → `use_figma`. If no Figma server responds, fall back to Mode B.
+Backing MCP tools — knowledge comes from the `design-systems-surf` server (`list_knowledge`, `get_knowledge`). Figma work goes through whichever Figma MCP server the user has connected, remote or local Dev Mode: `figma.read` → `get_variable_defs` / `get_design_context`; `figma.write` → `use_figma`. If no Figma server responds, fall back to Mode B.
 
 - `figma.read` — optional, Mode A only: read the user's filled Goals FigJam board to see their current field answers. This skill **never writes to Figma** — it facilitates in chat and outputs a text record.
 - Facilitation and the Goals Record are the model's own output over the loaded knowledge — no other tool.

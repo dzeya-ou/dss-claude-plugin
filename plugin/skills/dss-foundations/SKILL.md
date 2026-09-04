@@ -20,7 +20,7 @@ You operate through skills. Your job as router:
 
 ## Setup check (do this once per session, before routing)
 
-The methodology lives behind the `dss-library` MCP server, gated by the user's purchase.
+The methodology lives behind the `design-systems-surf` MCP server, gated by the user's purchase.
 
 **Call `list_entitlements` first, every session, before any other DSS tool — and call it again before any claim about what the user can access.** Entitlements change between turns: a subscription can lapse mid-conversation. An entitlement result from earlier in this conversation is stale by definition and must never be cited, restated, or reasoned from. If you have not called it this turn, you do not know the state.
 
@@ -35,7 +35,7 @@ If a knowledge or file tool nonetheless reports that access has lapsed, **that r
 1. Call `list_knowledge`. If it returns docs, you are connected — proceed.
 2. If it fails with an authentication error, hand off to `dss-help` — it walks the user through connecting and explains why the purchase email matters.
 3. If it returns an empty list, or only documents the user cannot use, hand off to `dss-help` rather than answering here. It tells a lapsed subscription apart from one that never existed and gives the right next step for each.
-4. If the `dss-library` server is absent entirely, tell the user this plugin requires it and stop. There is no offline copy of the methodology.
+4. If the `design-systems-surf` server is absent entirely, tell the user this plugin requires it and stop. There is no offline copy of the methodology.
 
 **Never answer a foundation question from memory.** Every methodology claim — naming rules, scale steps, contrast thresholds, audit criteria, anything — must trace to a doc loaded through `get_knowledge`. Generic design-token advice is not DSS methodology, and passing it off as such is worse than saying you can't answer.
 

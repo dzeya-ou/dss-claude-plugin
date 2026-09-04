@@ -29,10 +29,10 @@ It works from the DSS Foundation methodology, not from generic design-token advi
 
 ```
 /plugin marketplace add exymax/dss-claude-plugin
-/plugin install dss-foundations@dss-claude-plugin
+/plugin install design-systems-surf@dss-claude-plugin
 ```
 
-On first use Claude will ask to connect the `dss-library` server. It opens a browser, you enter **the email address you bought with**, and confirm the code sent to it. That is the whole setup — no API keys, no configuration files.
+On first use Claude will ask to connect the `design-systems-surf` server. It opens a browser, you enter **the email address you bought with**, and confirm the code sent to it. That is the whole setup — no API keys, no configuration files.
 
 If you own individual Foundations rather than the Stack or Pro, you will see only the layers you bought. Everything else reports that you are not entitled to it, rather than guessing.
 
