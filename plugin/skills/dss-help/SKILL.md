@@ -43,7 +43,7 @@ Signed in, no rows. Two possibilities, and it is worth naming both because the f
 1. **Wrong email.** They bought with a different address than the one they authorised with. Ask which address they used at checkout, and have them re-authorise with it.
 2. **No purchase yet.** Point them at <https://designsystems.surf/products> for individual Foundations, or <https://designsystems.surf/membership> for DSS Pro, which unlocks everything.
 
-If they insist a purchase exists, do not argue — send them to hey@dzeya.com with the address they used.
+If they insist a purchase exists, do not argue — send them to hey@designsystems.surf with the address they used.
 
 ## Lapsed
 

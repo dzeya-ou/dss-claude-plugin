@@ -83,7 +83,7 @@ Five rules hold across every capability:
 
 ## Troubleshooting
 
-**"No active products found."** The email you authenticated with has no active purchase attached. It is usually a different address than the one used at checkout. Write to hey@dzeya.com and we will look.
+**"No active products found."** The email you authenticated with has no active purchase attached. It is usually a different address than the one used at checkout. Write to hey@designsystems.surf and we will look.
 
 **Something says you are not entitled.** Expected if you bought individual products — each Foundation layer is sold separately, and so is Design System Goals. The Foundation Stack and DSS Pro unlock every layer; Goals is its own product.
 
@@ -101,4 +101,4 @@ Methodology updates arrive on their own — it is served, not bundled, so you al
 
 ## Support
 
-hey@dzeya.com · [designsystems.surf](https://designsystems.surf)
+hey@designsystems.surf · [designsystems.surf](https://designsystems.surf)
