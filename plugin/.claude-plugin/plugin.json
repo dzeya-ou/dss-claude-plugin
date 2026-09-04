@@ -1,7 +1,7 @@
 {
   "name": "design-systems-surf",
   "description": "Design Systems Surf foundations assistant \u2014 build, audit, migrate, and maintain the 8-layer foundation token model (color, typography, spacing, layout, radius, elevation, border, motion) in your own Figma file.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "Design Systems Surf",
     "email": "hey@designsystems.surf",

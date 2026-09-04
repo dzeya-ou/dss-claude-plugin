@@ -6,14 +6,14 @@
 -->
 # Design Systems Surf — Foundations
 
-A Claude Code plugin that builds, audits, and maintains the foundation layer of a design system — the tokens underneath everything else: **color, typography, spacing, layout, radius, elevation, border, motion**.
+A Claude Code plugin for the two stages that come before any component work: **deciding why the system exists** — its goals, outcomes and non-goals — and **building its foundation**, the tokens underneath everything else: **color, typography, spacing, layout, radius, elevation, border, motion**.
 
-It works from the DSS Foundation methodology, not from generic design-token advice. The methodology is served from Design Systems Surf and unlocked by your purchase, so the plugin answers from the actual product you own rather than from what a language model happens to remember about design tokens.
+It works from the DSS methodology, not from generic design-token advice. The methodology is served from Design Systems Surf and unlocked by your purchase, so the plugin answers from the actual product you own rather than from what a language model happens to remember about design tokens.
 
 ## Requirements
 
-- **Claude Code.** The plugin format is specific to it. On claude.ai or Claude Desktop, add the MCP server as a connector instead — you get the same methodology, without the guided workflows.
-- **An active Design Systems Surf purchase.** Any Foundation product, the Foundation Stack, or DSS Pro. What you own decides which layers the plugin can work on.
+- **Claude Code.** The plugin format is specific to it. On claude.ai or Claude Desktop, add `https://my.designsystems.surf/mcp` as a custom connector instead — same methodology and the same entitlement check, without the guided workflows.
+- **An active Design Systems Surf purchase.** Design System Goals, any Foundation product, the Foundation Stack, or DSS Pro. What you own decides what the plugin can work on — Goals is sold separately from the eight layers.
 - **A Figma MCP server** — optional, and worth understanding before you start:
 
   ```
@@ -28,17 +28,21 @@ It works from the DSS Foundation methodology, not from generic design-token advi
 ## Install
 
 ```
-/plugin marketplace add exymax/dss-claude-plugin
+/plugin marketplace add designsystems-surf/dss-claude-plugin
 /plugin install design-systems-surf@dss-claude-plugin
 ```
 
 On first use Claude will ask to connect the `design-systems-surf` server. It opens a browser, you enter **the email address you bought with**, and confirm the code sent to it. That is the whole setup — no API keys, no configuration files.
 
-If you own individual Foundations rather than the Stack or Pro, you will see only the layers you bought. Everything else reports that you are not entitled to it, rather than guessing.
+If you own individual products rather than the Stack or Pro, you get exactly those. Everything else reports that you are not entitled to it, rather than guessing.
 
 ## What it does
 
 Ask in your own words. The plugin picks the right capability and tells you what it is doing.
+
+**Deciding why**
+- *"Help us set our design-system goals"* — facilitates the seven Goals decisions (problem, evidence, outcomes, audience, priorities, constraints, non-goals) and compiles a portable Goals Record
+- *"Pressure-test the goals we already wrote"* — checks them for evidence, measurable outcomes and honest non-goals, and names what is still missing
 
 **Starting out**
 - *"I'm starting a new design system, where do I begin?"* — recommends which layers to build and in what order
@@ -65,21 +69,23 @@ Ask in your own words. The plugin picks the right capability and tells you what 
 
 ## How it behaves
 
-Four rules hold across every capability:
+Five rules hold across every capability:
 
-**It never invents a value.** If a brand input or token value is missing, it asks. A plausible-looking number you did not choose is worse than a question.
+**It never invents a value — or a direction.** If a brand input or token value is missing, it asks. In the goals stage the same rule covers your problems, priorities and metrics: it helps you state and challenge them, never authors them for you. A plausible-looking answer you did not choose is worse than a question.
 
 **It confirms before writing to Figma.** You see exactly what will be created or changed, and afterwards exactly what was written. On partial failure it says which changes landed and which did not.
 
 **It works without Figma.** Paste your values; get text and code back. No capability is blocked by a missing connection.
 
-**It stops at the boundary.** Foundation tokens are the scope. Component design and application code are not, and it says so instead of improvising.
+**Reference configurations are examples, not rules.** The Foundation products ship one worked configuration — a token count, a set of roles, a scale. The plugin derives your system's shape from your product instead of handing you someone else's numbers to approve or trim.
+
+**It stops at the boundary.** Goals and foundation tokens are the scope. Component design and application code are not, and it says so instead of improvising.
 
 ## Troubleshooting
 
 **"No active products found."** The email you authenticated with has no active purchase attached. It is usually a different address than the one used at checkout. Write to hey@dzeya.com and we will look.
 
-**A layer says you are not entitled.** Expected if you bought individual Foundations. The Foundation Stack and DSS Pro unlock every layer.
+**Something says you are not entitled.** Expected if you bought individual products — each Foundation layer is sold separately, and so is Design System Goals. The Foundation Stack and DSS Pro unlock every layer; Goals is its own product.
 
 **Figma writes fail.** The local Dev Mode server cannot write — it exposes read tools only. Writing tokens into a file needs the remote Figma server (`mcp.figma.com`), which is what the official Figma plugin installs. Without any Figma server the plugin falls back to pasted values automatically, so nothing is blocked, it just becomes manual.
 
