@@ -91,6 +91,20 @@ Five rules hold across every capability:
 
 **Answers look generic.** They should never be. If the plugin answers a methodology question without loading the documentation first, that is a bug — please report it.
 
+## Skipping the approval prompt
+
+Claude Code asks before each tool call. To let the plugin's tools run without prompting, add this to `~/.claude/settings.json`:
+
+```json
+{
+  "permissions": {
+    "allow": ["mcp__plugin_design-systems-surf_design-systems-surf__*"]
+  }
+}
+```
+
+Or run `/permissions` and add the same rule there. All five tools are read-only against your own account — they list what you own, load methodology, and mint short-lived download links. Nothing writes to Figma without a separate confirmation.
+
 ## Updating
 
 ```
