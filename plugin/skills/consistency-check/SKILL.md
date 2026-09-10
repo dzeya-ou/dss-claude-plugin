@@ -47,14 +47,7 @@ The orchestrator routes here when the user wants to know whether layers agree ac
 ## Procedure
 
 1. **Read all target layers.** Read variables/collections and resolve alias chains (Mode A), or parse the pasted values (Mode B). Never estimate a missing value — ask.
-2. **Check the cross-layer invariants** from `methodology/foundation-audit`:
-
-   | Invariant | What it checks | Layers involved |
-   |---|---|---|
-   | Shared base unit | Spacing and layout resolve to the same base step (e.g. both on 8px) | spacing ↔ layout |
-   | Nested surfaces | Radius nesting and elevation/border surfaces stay coherent (inner radius ≤ outer, matched surface levels) | radius ↔ elevation ↔ border |
-   | Naming uniformity | Every layer uses one naming scheme (casing, primitive/semantic prefixes, namespacing) | all layers |
-   | Mode-coverage parity | Every layer supports the modes the system claims (dark, density, breakpoints) | all layers |
+2. **Check the cross-layer invariants** — the `X-*` rules in the cross-layer section of `methodology/foundation-audit`. That section is the checklist: work it rule by rule against the layers in scope, applying only the rules whose layers are actually present. Do not check from memory and do not invent an invariant the doc does not state.
 
 3. **Report contradictions.** For each finding, name the exact offending token(s) on each side of the contradiction — the specific token names, never a glob like `shape.surface.*` — state the invariant it violates and cite the correct audit-rule ID from `methodology/foundation-audit`, explain why it matters, and give a recommended reconciliation. Respect declared intentional exceptions — do not flag them.
 4. **Route to reconciliation.** Summarize the biggest contradictions and hand off to `migrate-tokens` (UC-4) to reconcile them; never mutate anything here (this skill is read-only).

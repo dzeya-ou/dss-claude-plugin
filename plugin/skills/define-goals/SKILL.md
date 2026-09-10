@@ -1,11 +1,11 @@
 ---
 name: define-goals
-description: Use when a team is deciding WHY their design system exists and what it should change — before any tokens, components, or visual work. Triggers include "help me set our design system goals", "why does our design system exist", "define goals for our design system", "what should our design system achieve", "pressure-test our design-system goals", "are our goals ready". Facilitates the seven Goals decisions (problem, evidence, outcomes, audience, priorities, constraints, non-goals), sharpens and stress-tests them, and compiles a portable Goals Record. Never authors the direction — only helps the user express and challenge it.
+description: Use when a team is settling the purpose and intended effect of a design system, ahead of any token, component, or visual decision. Triggers include "help me set our design system goals", "why does our design system exist", "define goals for our design system", "what should our design system achieve", "pressure-test our design-system goals", "are our goals ready". Facilitates the seven Goals fields defined in the DSS Goals model, sharpens and stress-tests them, and compiles a portable Goals Record. Never authors the direction — only helps the user express and challenge it.
 ---
 
 # Define Goals
 
-Facilitate a design-system-goals session: help the user decide **why the system exists and what it should change**, then compile a portable Goals Record. This is a **Define-stage** capability — it runs *before* the Foundation (token) work.
+Facilitate a design-system-goals session: help the user settle the system's purpose and its intended effect, then compile a portable Goals Record. This is a **Define-stage** capability — it runs *before* the Foundation (token) work.
 
 - **Use case:** UC-D1
 - **Journey:** J0 — Define
@@ -15,7 +15,7 @@ Facilitate a design-system-goals session: help the user decide **why the system 
 
 ## When this runs
 
-The orchestrator routes here when the user wants to set, sharpen, or validate the *direction* of a design system — not build or audit tokens. If the user is really asking which layers to build or in what order (they already know their goals), that is `scope-foundation` (UC-1). If they open with "we need a design system / tokens," treat it as a symptom and walk back to the problem — stay in Goals.
+The orchestrator routes here when the user wants to set, sharpen, or validate the *direction* of a design system — not build or audit tokens. If the user is really asking which layers to build or in what order (they already know their goals), that is `scope-foundation` (UC-1). An opening that names the system itself, or its tokens, as the thing they need is a solution talking; handle it per the doc and keep the session on Goals.
 
 ## Knowledge to load
 
@@ -35,24 +35,23 @@ The orchestrator routes here when the user wants to set, sharpen, or validate th
 
 ## Clarifying questions (ask in working order; accept an answer only after the probe)
 
-Ask one field at a time, in order, and listen for the quality named — do not fill the fields top-to-bottom or accept the first weak draft:
+The seven fields, the probe to ask for each, and the quality to listen for are in
+`products/design-system-goals` §3–§4. Work from that table — do not improvise a
+substitute question and do not paraphrase the field set from memory.
 
-1. **Problem** — "What keeps happening that shouldn't — what gets redone, breaks, or slows you down repeatedly?" (recurrence + materiality)
-2. **Evidence** — "How do you know? Point to something you could show a skeptic." (a concrete, current signal)
-3. **Outcomes** — "If this were solved, what would be different day-to-day?" (a change, not an artifact)
-4. **Audience** — "Whose work changes, and which end users feel it?" (specific teams/products/users)
-5. **Priorities** — "If you could fix only one thing this quarter, which? What can wait?" (an ordering that allows deferral)
-6. **Constraints** — "Who actually has time? What's fixed — capacity, deadlines, tech, org?" (honest limits)
-7. **Non-goals** — "What will people assume is in scope that you want to rule out now?" (at least two exclusions)
+Ask **one field at a time, in the working order the doc gives** (which is not
+top-to-bottom), put the field's probe to the user before accepting any answer,
+and judge each answer against the quality column. A first weak draft is normal —
+sharpen it in the next stage rather than accepting it here.
 
 ## Procedure
 
 Four stages over the seven fields. Each stage teaches the reasoning, not just collects answers.
 
-1. **Draft.** Walk the seven fields in working order (start from the problem). For each, ask the probing question; if the user is stuck, offer Pattern Library options to adapt — never as their answer, always personalized to their teams/products first.
-2. **Sharpen.** Where a draft is weak, name the issue and show the sharper version (before → after), then let the user confirm. Convert every named deliverable into the change it should cause ("build X" → "X causes this"). Label any unevidenced problem a **hypothesis** rather than dropping it.
-3. **Bound.** Force priorities that allow deferral, and **ask the user to name at least two explicit non-goals** — offer non-goal patterns as options to adapt, but the user must choose them; don't just show two examples and move on. Check scope against the stated constraints/capacity; boil-the-ocean scope gets cut to the highest-impact item, the rest deferred or made non-goals.
-4. **Validate.** Run the readiness check against §9 of the knowledge. Report readiness precisely — `ready` / `needs work, <field>: <reason>` / `missing, <field>` — never a vague "looks good." When ready, compile the Goals Record (YAML) and hand it forward.
+1. **Draft.** Walk the fields in the doc's working order, putting each probe to the user. If they are stuck, offer options from the doc's pattern library to adapt — as prompts to react to, never as their answer, and always re-cast into their own teams and products first.
+2. **Sharpen.** Where a draft is weak, name the specific weakness and show the sharper version, then let the user confirm it. Apply the doc's sharpening rules (§5) and its catalogue of common failures (§6) — those decide what counts as weak and what the sharper form looks like.
+3. **Bound.** Make the user commit to an ordering that permits deferral and to explicit exclusions, per the doc's rules for priorities and non-goals. Patterns may be offered as options; the user must choose. Check the resulting scope against their stated constraints and capacity.
+4. **Validate.** Run the readiness check in §9 against every field. Report the verdict precisely — `ready` / `needs work, <field>: <reason>` / `missing, <field>` — never a vague "looks good." When ready, compile the Goals Record to the schema in §11 and hand it forward.
 
 ## Tools required
 
@@ -70,14 +69,14 @@ Backing MCP tools — knowledge comes from the `design-systems-surf` server (`li
 
 ## Success criteria
 
-- Every field the user can defend: problem recurring + material, evidence current + tied, outcomes are changes (not deliverables), audience specific, priorities + non-goals allow deferral, success signals named.
+- Every field clears the quality bar its row sets in the doc, and the user can defend it in their own words.
 - The assistant never authored direction — no invented problem, priority, or metric; gaps were flagged, not filled.
 - The user could make a consistent scope/priority decision from the result.
 
 ## Edge cases
 
-- **"We need a design system / tokens" as the opening** → treat as a symptom; walk back to the problem it should solve. Do not jump to building.
-- **No evidence for a real-feeling problem** → label it a hypothesis (a bet), keep it, don't silently drop or silently accept it.
+- **"We need a design system / tokens" as the opening** → that is a solution, not a problem. Apply the doc's rule for openings of this shape and stay in Goals rather than jumping to building.
+- **No evidence for a real-feeling problem** → handle it the way §8 prescribes; neither silently drop the problem nor silently accept it as established.
 - **User wants the assistant to just write the goals** → decline to author; offer patterns to adapt and probing questions instead (golden rule).
 - **User pushes into token/layer/component decisions** → note those are separate (Create-stage) decisions; keep the session on Goals; hand the ready Record to `scope-foundation` afterward.
 - **Filled FigJam board present but thin** → read it, then run Sharpen/Bound/Validate on what's there rather than restarting from blank.

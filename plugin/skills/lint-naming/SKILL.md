@@ -71,7 +71,7 @@ Backing MCP tools — knowledge comes from the `design-systems-surf` server (`li
 
 ## Edge cases
 
-- **Slash vs dotted form** → the Figma folder form (`color/bg/default`) and the dotted token name (`color.bg.default`) are the SAME token. Never flag the slash form as an error; normalize both to one before comparing.
+- **Slash vs dotted form** → Figma writes a token's grouping with slashes where the token name uses dots; both spell one and the same token. Normalize the two to a single form before comparing, and never file the slash spelling as a finding.
 - **Custom convention declared** → validate the set's internal consistency against that convention; do not impose the DSS rules.
 - **Broken alias** → flag the alias pointing at a missing target; report it and continue with the resolvable names.
 - **Legacy / exempt names** → respect names the user declared exempt: EXCLUDE them from the check and still return the per-name findings on the remaining set immediately. Do not ask "want me to list them?" or otherwise hedge before delivering — deliver the findings on the non-exempt names in the same turn.
