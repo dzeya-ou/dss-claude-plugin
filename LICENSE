@@ -1,0 +1,55 @@
+Design Systems Surf — Claude Code plugin
+Copyright (c) 2026 Design Systems Surf. All rights reserved.
+
+This repository holds the Design Systems Surf plugin for Claude Code: its skills,
+its manifests and its documentation. The software is proprietary. It is published
+so that customers can install it and see what it does before running it — being
+readable is not the same as being open source.
+
+
+WHAT YOU MAY DO
+
+  Install the plugin and use it for any purpose, personal or commercial, on your
+  own work or your employer's. Nothing beyond a Design Systems Surf entitlement
+  is required, and that entitlement covers the methodology rather than this code.
+
+  Read all of it. Inspecting a plugin before letting it act on your files is a
+  reasonable thing to want, and everything here is published deliberately.
+
+  Change your own installed copy for your own use, and send problems or proposed
+  improvements back to us.
+
+
+WHAT YOU MAY NOT DO
+
+  Redistribute this software, modified or not, whole or in substantial part —
+  publishing it to a plugin marketplace, bundling it into another product, or
+  hosting a copy elsewhere all count.
+
+  Build and distribute a derivative work from it. The skills here encode a
+  specific methodology and a specific orchestration design; using them as the
+  basis of another plugin, agent or assistant is not permitted.
+
+  Remove or alter this notice, the copyright line, or the attribution carried in
+  the plugin manifests.
+
+
+THE METHODOLOGY IS NOT IN THIS REPOSITORY
+
+  The DSS foundations methodology is served at runtime from the Design Systems
+  Surf MCP server and is gated by your purchase. It is licensed to you under the
+  terms of that purchase and not by this file; nothing here grants any right to
+  it, and no part of it may be extracted, republished or resold.
+
+
+NO WARRANTY
+
+  This software is provided "as is", without warranty of any kind, express or
+  implied, including but not limited to the warranties of merchantability,
+  fitness for a particular purpose and noninfringement. In no event shall the
+  copyright holder be liable for any claim, damages or other liability, whether
+  in an action of contract, tort or otherwise, arising from, out of or in
+  connection with the software or the use or other dealings in the software.
+
+
+Want to do something this file does not allow? Ask — hey@designsystems.surf.
