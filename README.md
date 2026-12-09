@@ -28,7 +28,7 @@ It works from the DSS methodology and the DSS editor's own engine, not from gene
 ## Install
 
 ```
-/plugin marketplace add designsystems-surf/dss-claude-plugin
+/plugin marketplace add dzeya-ou/dss-claude-plugin
 /plugin install design-systems-surf@dss-claude-plugin
 ```
 
