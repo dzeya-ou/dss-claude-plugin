@@ -1,5 +1,6 @@
 {
   "name": "dss-claude-plugin",
+  "description": "The Design Systems Surf plugin for Claude Code: your design system and the DSS methodology.",
   "owner": {
     "name": "Design Systems Surf",
     "email": "hey@designsystems.surf",
