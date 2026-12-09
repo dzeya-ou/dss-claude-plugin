@@ -9,7 +9,7 @@
     {
       "name": "design-systems-surf",
       "source": "./plugin",
-      "description": "Build, audit, migrate, and maintain design-system foundation tokens across 8 layers, using the DSS methodology. Requires an active Design Systems Surf entitlement."
+      "description": "Work on your design system in the DSS cabinet, put it into Figma, and audit, build and hand off design tokens with the DSS methodology. Requires a Design Systems Surf account."
     }
   ]
 }

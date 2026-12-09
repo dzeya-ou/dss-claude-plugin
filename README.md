@@ -4,16 +4,16 @@
   one, so it cannot live inside plugin/. The README at the root of THIS repo is
   the private one and never ships.
 -->
-# Design Systems Surf — Foundations
+# Design Systems Surf
 
-A Claude Code plugin for the two stages that come before any component work: **deciding why the system exists** — its goals, outcomes and non-goals — and **building its foundation**, the tokens underneath everything else: **color, typography, spacing, layout, radius, elevation, border, motion**.
+A Claude Code plugin for working on design systems with the DSS methodology: **your own system in the Design Systems Surf cabinet** — reading it, building with it, changing it, exporting it, putting it into Figma — and **tokens anywhere else**, in a Figma file or in code: auditing them, building a foundation layer, cleaning them up, handing them off. Plus the step before any of it: **deciding why the system exists**.
 
-It works from the DSS methodology, not from generic design-token advice. The methodology is served from Design Systems Surf and unlocked by your purchase, so the plugin answers from the actual product you own rather than from what a language model happens to remember about design tokens.
+It works from the DSS methodology and the DSS editor's own engine, not from generic design-token advice. Changes to a cabinet system are made by the same engine the editor uses, so they follow its rules and run its checks.
 
 ## Requirements
 
-- **Claude Code.** The plugin format is specific to it. On claude.ai or Claude Desktop, add `https://my.designsystems.surf/mcp` as a custom connector instead — same methodology and the same entitlement check, without the guided workflows.
-- **An active Design Systems Surf purchase.** Design System Goals, any Foundation product, the Foundation Stack, or DSS Pro. What you own decides what the plugin can work on — Goals is sold separately from the eight layers.
+- **Claude Code.** The plugin format is specific to it. On claude.ai or Claude Desktop, add `https://my.designsystems.surf/mcp` as a custom connector instead: the same tools and the same access, without the guided workflows.
+- **A Design Systems Surf account.** **DSS Pro** opens your design systems in the cabinet and every methodology document. A single **Foundation** product or **Design System Goals** opens that product's methodology and files.
 - **A Figma MCP server** — optional, and worth understanding before you start:
 
   ```
@@ -21,9 +21,9 @@ It works from the DSS methodology, not from generic design-token advice. The met
   /plugin install figma@claude-plugins
   ```
 
-  Figma runs two servers. The **remote** one (`mcp.figma.com`, what the plugin above installs) can both read and write, so it is the one you want if you expect tokens written into your file. The **local Dev Mode** server that Figma Desktop binds is read-only — it can audit and export a foundation, but not build one.
+  Figma runs two servers. The **remote** one (`mcp.figma.com`, what the plugin above installs) can both read and write, so it is the one you want if you expect variables written into your file. The **local Dev Mode** server that Figma Desktop binds is read-only.
 
-  Without either, everything still works: you paste your token values and get text and code back to apply yourself.
+  Without either, everything still works: you paste token values and get text and code back to apply yourself.
 
 ## Install
 
@@ -38,54 +38,51 @@ If you own individual products rather than the Stack or Pro, you get exactly tho
 
 ## What it does
 
-Ask in your own words. The plugin picks the right capability and tells you what it is doing.
+Ask in your own words.
 
-**Deciding why**
-- *"Help us set our design-system goals"* — facilitates the seven Goals decisions (problem, evidence, outcomes, audience, priorities, constraints, non-goals) and compiles a portable Goals Record
-- *"Pressure-test the goals we already wrote"* — checks them for evidence, measurable outcomes and honest non-goals, and names what is still missing
+**Your design system** (DSS Pro)
+- *"Build this settings screen with our design system"* — reads the system's AGENTS.md and builds with its tokens
+- *"Make our primary color #0057FF and fix whatever that breaks"* — changes the draft with the editor's engine and reports the checks before and after
+- *"Create a design system for our banking app"* — a new system in your cabinet, set up from your brand inputs
+- *"Audit our system"* — blockers, warnings, contrast and AI-readiness gaps, with the most important fix named
+- *"Is it safe to change our base radius from 8 to 12?"* — what would move and which checks would fire, before you change it
+- *"Explain our color system to the engineering team"* — a briefing built from the real tokens
+- *"Export our tokens as CSS"* — AGENTS.md, CSS, DTCG or a Markdown spec, from the draft or a published version
 
-**Starting out**
-- *"I'm starting a new design system, where do I begin?"* — recommends which layers to build and in what order
-- *"Build a color foundation, my Figma file is empty"* — generates a methodology-correct token model from your brand inputs and writes it to Figma after you confirm
+**Figma**
+- *"Put our design system into Figma"* — writes it as variables (collections, modes, aliases) after you confirm
+- *"Is our Figma file in sync with the cabinet?"* — the differences, value by value
 
-**Fixing what exists**
-- *"Audit my foundation"* — structural report classified by severity, with the single most important fix named
-- *"Check my color tokens for WCAG contrast"* — accessibility audit against the criteria for that layer
-- *"Are my token names consistent?"* — naming lint with a concrete correction per finding
-- *"Clean up and restructure my tokens"* — a reviewed old→new migration map, applied only after you approve it
-- *"I have color and spacing but no motion"* — generates the missing layer in harmony with what you already have
-- *"Do my layers agree with each other?"* — cross-layer consistency check
+**Tokens in Figma or code**
+- *"Audit my Figma variables"* — structural report by severity; contrast and naming on request
+- *"Build a color foundation, my Figma file is empty"* — generated from your brand inputs, written after you confirm
+- *"Clean up and restructure my tokens"* — a reviewed old→new map, applied only after you approve it
+- *"Convert these tokens to DTCG"* / *"Generate a developer handoff"* — flags anything the target can't represent
 
-**Deciding and explaining**
-- *"Should this be a primitive or a semantic token?"* — options weighed against methodology criteria, with a recommendation and the conditions that would flip it
-- *"I want to change my base radius from 8 to 12 — is that safe?"* — downstream impact before you act
-- *"Should I add a new token or reuse one?"* — governance guidance on how the system should grow
-- *"Explain our color system to the engineering team"* — a briefing shaped for that audience
-- *"Onboard me to this design system"* — a role-shaped tour of the actual tokens
-
-**Handing off**
-- *"Generate the developer handoff for my spacing tokens"* — the implementation contract your developers need
-- *"Convert these tokens to DTCG"* — format conversion that flags anything the target cannot represent
+**Questions and goals**
+- *"Should this be a primitive or a semantic token?"* — options weighed against the methodology, with a recommendation
+- *"Where do I start?"* — which foundations first, and in what order, for your product
+- *"Help us set our design-system goals"* — the seven Goals decisions, stress-tested, compiled into a Goals Record
 
 ## How it behaves
 
-Five rules hold across every capability:
+**It never invents a value — or a direction.** A missing brand color or typeface is asked for. In the goals stage the same rule covers your problems, priorities and metrics.
 
-**It never invents a value — or a direction.** If a brand input or token value is missing, it asks. In the goals stage the same rule covers your problems, priorities and metrics: it helps you state and challenge them, never authors them for you. A plausible-looking answer you did not choose is worse than a question.
+**It says what it will change before a broad change**, and shows a large change as a plan you approve first. Every change to a cabinet system can be undone, and only the draft changes: you publish in the cabinet.
 
-**It confirms before writing to Figma.** You see exactly what will be created or changed, and afterwards exactly what was written. On partial failure it says which changes landed and which did not.
+**It confirms before writing to Figma**, and afterwards reports exactly what was written.
 
-**It works without Figma.** Paste your values; get text and code back. No capability is blocked by a missing connection.
+**It measures contrast instead of assuming it**, and leaves the decision on a pair that falls short to you.
 
-**Reference configurations are examples, not rules.** The Foundation products ship one worked configuration — a token count, a set of roles, a scale. The plugin derives your system's shape from your product instead of handing you someone else's numbers to approve or trim.
-
-**It stops at the boundary.** Goals and foundation tokens are the scope. Component design and application code are not, and it says so instead of improvising.
+**Reference configurations are examples, not rules.** Your system's shape comes from your product, not from a template's counts.
 
 ## Troubleshooting
 
-**"No active products found."** The email you authenticated with has no active purchase attached. It is usually a different address than the one used at checkout. Write to hey@designsystems.surf and we will look.
+**"No active products found."** The email you authenticated with has no purchase attached. It is usually a different address than the one used at checkout. Write to hey@designsystems.surf and we will look.
 
-**Something says you are not entitled.** Expected if you bought individual products — each Foundation layer is sold separately, and so is Design System Goals. The Foundation Stack and DSS Pro unlock every layer; Goals is its own product.
+**Your design systems say they need DSS Pro.** Design systems in the cabinet come with DSS Pro. Individual Foundations and Design System Goals open their own methodology and files.
+
+**Something says you are not entitled.** Expected if you bought individual products — each Foundation layer is sold separately, and so is Design System Goals.
 
 **Figma writes fail.** The local Dev Mode server cannot write — it exposes read tools only. Writing tokens into a file needs the remote Figma server (`mcp.figma.com`), which is what the official Figma plugin installs. Without any Figma server the plugin falls back to pasted values automatically, so nothing is blocked, it just becomes manual.
 
@@ -103,7 +100,7 @@ Claude Code asks before each tool call. To let the plugin's tools run without pr
 }
 ```
 
-Or run `/permissions` and add the same rule there. All five tools are read-only against your own account — they list what you own, load methodology, and mint short-lived download links. Nothing writes to Figma without a separate confirmation.
+That includes the tools that change your design systems. They change only the draft of a system on your own account, never a published version, and every change can be undone. To approve only the reads, list them instead of `*`: `list_design_systems`, `get_design_system`, `get_tokens`, `get_foundation`, `get_checks`, `get_changelog`, `export_design_system`, `list_knowledge`, `get_knowledge`, `list_entitlements`, `list_files`, `get_download_url`.
 
 ## Updating
 
@@ -111,7 +108,7 @@ Or run `/permissions` and add the same rule there. All five tools are read-only 
 /plugin marketplace update dss-claude-plugin
 ```
 
-Methodology updates arrive on their own — it is served, not bundled, so you always get the current version.
+The methodology and the tools are served, not bundled, so they update on their own.
 
 ## Support
 
