@@ -88,19 +88,25 @@ Ask in your own words.
 
 **Answers look generic.** They should never be. If the plugin answers a methodology question without loading the documentation first, that is a bug — please report it.
 
-## Skipping the approval prompt
+## Approval prompts
 
-Claude Code asks before each tool call. To let the plugin's tools run without prompting, add this to `~/.claude/settings.json`:
+Claude Code asks before each tool call, and the plugin needs nothing more than that. If the prompts for reading get repetitive, you can approve these read-only tools in `~/.claude/settings.json` — optional, and the tools that change a design system still ask every time:
 
 ```json
 {
   "permissions": {
-    "allow": ["mcp__plugin_design-systems-surf_design-systems-surf__*"]
+    "allow": [
+      "mcp__plugin_design-systems-surf_design-systems-surf__list_design_systems",
+      "mcp__plugin_design-systems-surf_design-systems-surf__get_design_system",
+      "mcp__plugin_design-systems-surf_design-systems-surf__get_foundation",
+      "mcp__plugin_design-systems-surf_design-systems-surf__get_tokens",
+      "mcp__plugin_design-systems-surf_design-systems-surf__get_checks",
+      "mcp__plugin_design-systems-surf_design-systems-surf__list_knowledge",
+      "mcp__plugin_design-systems-surf_design-systems-surf__get_knowledge"
+    ]
   }
 }
 ```
-
-That includes the tools that change your design systems. They change only the draft of a system on your own account, never a published version, and every change can be undone. To approve only the reads, list them instead of `*`: `list_design_systems`, `get_design_system`, `get_tokens`, `get_foundation`, `get_checks`, `get_changelog`, `export_design_system`, `list_knowledge`, `get_knowledge`, `list_entitlements`, `list_files`, `get_download_url`.
 
 ## Updating
 

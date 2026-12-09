@@ -2,7 +2,7 @@
   "name": "design-systems-surf",
   "displayName": "Design Systems Surf",
   "description": "Design Systems Surf — work on your design system in the DSS cabinet (build with it, change it with the editor's engine, export it, put it into Figma), and audit, build and hand off design tokens in Figma or code with the DSS methodology.",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "author": {
     "name": "Design Systems Surf",
     "email": "hey@designsystems.surf",
