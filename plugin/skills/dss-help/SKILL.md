@@ -1,6 +1,6 @@
 ---
 name: dss-help
-description: Use when the user asks what this plugin or the Design Systems Surf MCP can do, which capability fits their situation, or why something is unavailable to them. Also the fallback when a design-system request fits no other DSS skill, when the DSS server is not connected or sign-in fails, when a tool says the account has no access or its access ended, and when the user asks to buy, upgrade, renew or change their plan, or to download the files they bought. Triggers include "what can the dss plugin do", "what can you help me with", "why can't I see my design systems", "it says I'm not entitled", "how do I get access", "upgrade me", "renew my access", "download my Figma files".
+description: "Use when the user asks what this plugin or the Design Systems Surf MCP can do, which capability fits their situation, or why something is unavailable to them. Also the fallback when a design-system request fits no other DSS skill, when the DSS server is not connected or sign-in fails, when a tool says the account has no access or its access ended, and when the user asks to buy, upgrade, renew or change their plan, or to download the files they bought. Triggers include \"what can the dss plugin do\", \"what can you help me with\", \"why can't I see my design systems\", \"it says I'm not entitled\", \"how do I get access\", \"upgrade me\", \"renew my access\", \"download my Figma files\"."
 ---
 
 # Design Systems Surf: help and access

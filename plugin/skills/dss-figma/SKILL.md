@@ -1,6 +1,6 @@
 ---
 name: dss-figma
-description: Use only to copy the user's design system from the Design Systems Surf cabinet (the DSS editor) into Figma as variables, to update Figma after that system changed, or to compare a Figma file with that cabinet system. Not for working on Figma variables in their own right: auditing, building, fixing or converting tokens in a Figma file is dss-tokens. Triggers include "put my DSS design system into Figma", "sync our cabinet system to Figma", "create Figma variables from my DSS system", "update the Figma library after my changes in DSS", "is our Figma file in sync with the cabinet".
+description: "Use only to copy the user's design system from the Design Systems Surf cabinet (the DSS editor) into Figma as variables, to update Figma after that system changed, or to compare a Figma file with that cabinet system. Not for working on Figma variables in their own right: auditing, building, fixing or converting tokens in a Figma file is dss-tokens. Triggers include \"put my DSS design system into Figma\", \"sync our cabinet system to Figma\", \"create Figma variables from my DSS system\", \"update the Figma library after my changes in DSS\", \"is our Figma file in sync with the cabinet\"."
 ---
 
 # Cabinet system ↔ Figma

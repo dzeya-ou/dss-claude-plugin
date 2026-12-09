@@ -1,6 +1,6 @@
 ---
 name: dss-goals
-description: Use when a team is settling the purpose and intended effect of a design system, ahead of any token, component or visual decision. Triggers include "help me set our design system goals", "why does our design system exist", "define goals for our design system", "what should our design system achieve", "pressure-test our design-system goals", "are our goals ready". Facilitates the seven Goals fields of the DSS Goals model, sharpens and stress-tests them, and compiles a portable Goals Record. Never authors the direction, only helps the user express and challenge it.
+description: "Use when a team is settling the purpose and intended effect of a design system, ahead of any token, component or visual decision. Triggers include \"help me set our design system goals\", \"why does our design system exist\", \"define goals for our design system\", \"what should our design system achieve\", \"pressure-test our design-system goals\", \"are our goals ready\". Facilitates the seven Goals fields of the DSS Goals model, sharpens and stress-tests them, and compiles a portable Goals Record. Never authors the direction, only helps the user express and challenge it."
 ---
 
 # Design system goals
