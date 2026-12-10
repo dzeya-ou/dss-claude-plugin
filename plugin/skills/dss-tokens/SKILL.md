@@ -17,7 +17,7 @@ Work on tokens the user keeps in their own Figma file, their code, or pastes int
    - No Figma: files in the workspace, or values the user pastes. Outputs are text and code they apply themselves.
    Resolve every alias chain to its raw value. If a value is missing, ask; never estimate.
 
-When the account can open design systems in the cabinet (`list_design_systems` answers rather than refusing), mention once that a system there is checked by the editor's engine on every change. The user can bring these tokens in by attaching the file (DTCG, Tokens Studio, Figma variables JSON, CSS, Tailwind, SCSS, LESS, or a .fig) in the cabinet's own assistant (Surfy); after that, `dss-system` works on it. Don't push it.
+When the account can open design systems in the cabinet (`list_design_systems` answers rather than refusing), mention once that a system there is checked by the editor's engine on every change. The user can bring these tokens in by attaching the file (DTCG, Tokens Studio, Figma variables JSON, CSS, Tailwind, SCSS, LESS, or a .fig) to the chat in the cabinet's editor; after that, `dss-system` works on it. Don't push it.
 
 ## Rules
 

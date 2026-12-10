@@ -8,11 +8,11 @@ It works from the DSS methodology and the DSS editor's own engine, not from gene
 
 - **Claude Code.** The plugin format is specific to it.
 - **A Design Systems Surf account.** **DSS Pro** opens your design systems in the cabinet and every methodology document. A single **Foundation** product or **Design System Goals** opens that product's methodology and files.
-- **A Figma MCP server** — optional. Figma runs two. The **remote** one, which Figma's official plugin connects, can both read and write, so it is the one you want if you expect variables written into your file. The **local Dev Mode** server that Figma Desktop runs is read-only. Without either, everything still works: you paste token values and get text and code back to apply yourself.
+- **A Figma MCP server** — optional. Figma runs two. The **remote** one can both read and write, so it is the one you want if you expect variables written into your file. The **local Dev Mode** server that Figma Desktop runs is read-only. Without either, everything still works: you paste token values and get text and code back to apply yourself.
 
-## Connecting
+## Signing in
 
-On first use Claude asks to connect the `design-systems-surf` server. It opens a browser, you enter **the email address you bought with**, and confirm the code sent to it. That is the whole setup.
+On first use Claude asks to connect the `design-systems-surf` server. It opens a browser, you enter **the email address you bought with**, and confirm the code sent to it.
 
 The plugin runs nothing on your machine, and that server is the only one it adds. The server receives what a task needs: the design system or document to read, the changes you ask for and, with a change, your request in your own words, which the system's chat in the cabinet shows above it. The methodology and the tools live there, so they stay up to date on their own.
 
@@ -66,7 +66,7 @@ Ask in your own words.
 
 **Something says you are not entitled.** Expected if you bought individual products — each Foundation layer is sold separately, and so is Design System Goals.
 
-**Figma writes fail.** The local Dev Mode server cannot write — it exposes read tools only. Writing tokens into a file needs the remote Figma server, the one Figma's official plugin connects. Without any Figma server the plugin falls back to pasted values automatically, so nothing is blocked, it just becomes manual.
+**Figma writes fail.** The local Dev Mode server cannot write — it exposes read tools only. Writing tokens into a file needs Figma's remote server. Without any Figma server the plugin falls back to pasted values automatically, so nothing is blocked, it just becomes manual.
 
 **Answers look generic.** They should never be. If the plugin answers a methodology question without loading the documentation first, that is a bug — please report it.
 

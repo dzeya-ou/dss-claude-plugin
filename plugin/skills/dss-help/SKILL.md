@@ -33,7 +33,7 @@ If another DSS tool already said access ended, that answer is current: it was re
 
 ## Not connected
 
-The design systems and the methodology live behind their Design Systems Surf account, and the connection needs authorising once. Tell them to type `/mcp`, pick `plugin:design-systems-surf:design-systems-surf` and follow the browser prompt. **They must sign in with the email address they bought with**: that decides what they see, and a different address is the most common cause of an empty account.
+The design systems and the methodology live behind their Design Systems Surf account, and the connection needs authorising once. Tell them to open Claude Code's list of MCP servers, pick Design Systems Surf and follow the browser prompt. **They must sign in with the email address they bought with**: that decides what they see, and a different address is the most common cause of an empty account.
 
 You can't authorise it for them, and there's no working around it: without the connection there is no methodology and no design system, and answering from general design-token knowledge would be worse than waiting.
 
