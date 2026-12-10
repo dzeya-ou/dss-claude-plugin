@@ -1,6 +1,6 @@
 ---
 name: dss-system
-description: "Use for the user's own design system in the Design Systems Surf cabinet (the DSS editor). Covers building UI or code with its tokens, explaining it to a developer, PM, lead or new teammate, exporting it (AGENTS.md, CSS, DTCG, Markdown spec) or handing it off to developers, auditing it (blockers, warnings, contrast, AI-readiness), creating a new system, and changing one — setting brand colors or type, building out or fixing a foundation, renaming, restructuring, checking a change before making it, undoing one. Triggers include \"my design system\", \"our DSS system\", \"build this screen with our tokens\", \"which token do I use for…\", \"explain our color system\", \"export my tokens\", \"audit my system\", \"fix the blockers\", \"make our primary color…\", \"is it safe to change…\", \"create a design system for…\". For tokens that live only in Figma or in code, use dss-tokens; to put a cabinet system into Figma, dss-figma."
+description: "Use for the user's own design system in the Design Systems Surf cabinet (the DSS editor). Covers building UI or code with its tokens, explaining it to a developer, PM, lead or new teammate, exporting it (CSS, DTCG, Markdown spec, a guide for coding agents) or handing it off to developers, auditing it (blockers, warnings, contrast, AI-readiness), creating a new system, and changing one — setting brand colors or type, building out or fixing a foundation, renaming, restructuring, checking a change before making it, undoing one. Triggers include \"my design system\", \"our DSS system\", \"build this screen with our tokens\", \"which token do I use for…\", \"explain our color system\", \"export my tokens\", \"audit my system\", \"fix the blockers\", \"make our primary color…\", \"is it safe to change…\", \"create a design system for…\". For tokens that live only in Figma or in code, use dss-tokens; to put a cabinet system into Figma, dss-figma."
 ---
 
 # Your design system in the DSS cabinet
@@ -19,7 +19,7 @@ If it's unclear whether the tokens the user means are in the cabinet at all, che
 
 ## Build with it (UI and code)
 
-- Read `get_design_system` first: its AGENTS.md says what each token is for and not for, the contrast pairs, focus and the rules. Build with those tokens.
+- Read `get_design_system` first: its guide for agents says what each token is for and not for, the contrast pairs, focus and the rules. Build with those tokens.
 - Use semantic tokens in product code, never raw palette steps or literal values. Exact values per theme: `get_tokens`; one token in depth (alias chain, contrast it's held to, where it's used): `get_tokens` with `name`.
 - When the system has no token for what the screen needs, say so and offer to add one (see *Change it*). Never invent a token name or a value.
 
@@ -31,10 +31,10 @@ If it's unclear whether the tokens the user means are in the cabinet at all, che
 
 ## Export and hand off
 
-- `export_design_system`: `agents` (AGENTS.md), `css` (tokens.css), `dtcg` (W3C JSON), `md` (a spec per foundation), `figma` (variables JSON — for writing them into Figma, use `dss-figma`). Long files come in chunks: follow `next_offset`.
+- `export_design_system`: `agents` (the guide for coding agents), `css` (tokens.css), `dtcg` (W3C JSON), `md` (a spec per foundation), `figma` (variables JSON — for writing them into Figma, use `dss-figma`). Long files come in chunks: follow `next_offset`.
 - A whole file runs to tens of thousands of characters. Read it through the tool when you'll write it into the user's project yourself; if they only want the file, the editor's Export gives it whole (the reply's `editor_url`) — say so instead of pasting it into the chat.
 - Say which state you exported (draft or version) and its date.
-- For a developer handoff, give the CSS or DTCG export plus AGENTS.md, and the mode selectors from the export. Load `methodology/dev-handoff` when the user wants the full contract.
+- For a developer handoff, give the CSS or DTCG export plus the `agents` guide, and the mode selectors from the export. Load `methodology/dev-handoff` when the user wants the full contract.
 - A format the export doesn't have (Swift, Android XML, Compose, Style Dictionary): convert from the DTCG export by `methodology/token-formats`, and list anything the target can't represent.
 
 ## Audit it

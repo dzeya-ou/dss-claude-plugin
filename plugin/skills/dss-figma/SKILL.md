@@ -12,11 +12,7 @@ The cabinet system is the source; Figma gets a copy as variables. The export bui
 - **Which Figma tools are connected?**
   - `use_figma` present (Figma's remote server): you can write.
   - Only read tools (`get_variable_defs`, the local Dev Mode server): you can compare, not write. Say so, and that writing needs Figma's remote server:
-    ```
-    /plugin marketplace add anthropics/claude-plugins
-    /plugin install figma@claude-plugins
-    ```
-    You cannot run those commands yourself — the user runs them, then restarts the session.
+    Figma's official plugin for Claude Code connects it. You cannot add it yourself — the user does, then restarts the session.
   - No Figma tools: give the user the export files to import or apply themselves.
   Never say variables were written when only read tools were available.
 - **Which system and which state?** `list_design_systems` if unclear. A team library should usually get a published version; a working file the draft. Ask when it matters, and say which one you used.
@@ -25,7 +21,7 @@ The cabinet system is the source; Figma gets a copy as variables. The export bui
 
 Call `export_design_system` with `format: "figma"` first, without reading the files yet. Its reply lists the files (one per collection and mode, plus one with every variable) with their sizes, and a `note` with the current import steps.
 
-**A whole system: Figma's own import is the exact way.** The files are in Figma's variables format, and a full system runs to hundreds of thousands of characters, too much to pass through a conversation without risk. Relay the `note`: the user downloads the export from the editor (Export → Figma variables), then in Figma creates each collection named as its file and imports its modes, in the order of the README; or gives the all-variables file and its README to Figma's AI. Offer to check the result afterwards (*Compare*, below).
+**A whole system: Figma's own import is the exact way.** The files are in Figma's variables format, and a full system runs to hundreds of thousands of characters, too much to pass through a conversation without risk. Relay the `note`: the user saves the export from the editor (Export → Figma variables), then in Figma creates each collection named as its file and imports its modes, in the order the export's guide gives; or hands the all-variables file and that guide to Figma's AI. Offer to check the result afterwards (*Compare*, below).
 
 **With `use_figma`, write it yourself when the change is small** — an update after the system changed, one collection, a handful of variables — or when the user asks you to do the whole thing anyway (say it will take many steps):
 

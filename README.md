@@ -1,9 +1,3 @@
-<!--
-  Customer-facing README for the PUBLIC marketplace repo.
-  `pnpm release` copies this to <public repo>/README.md — GitHub renders the root
-  one, so it cannot live inside plugin/. The README at the root of THIS repo is
-  the private one and never ships.
--->
 # Design Systems Surf
 
 A Claude Code plugin for working on design systems with the DSS methodology: **your own system in the Design Systems Surf cabinet** — reading it, building with it, changing it, exporting it, putting it into Figma — and **tokens anywhere else**, in a Figma file or in code: auditing them, building a foundation layer, cleaning them up, handing them off. Plus the step before any of it: **deciding why the system exists**.
@@ -12,27 +6,15 @@ It works from the DSS methodology and the DSS editor's own engine, not from gene
 
 ## Requirements
 
-- **Claude Code.** The plugin format is specific to it. On claude.ai or Claude Desktop, add `https://my.designsystems.surf/mcp` as a custom connector instead: the same tools and the same access, without the guided workflows.
+- **Claude Code.** The plugin format is specific to it.
 - **A Design Systems Surf account.** **DSS Pro** opens your design systems in the cabinet and every methodology document. A single **Foundation** product or **Design System Goals** opens that product's methodology and files.
-- **A Figma MCP server** — optional, and worth understanding before you start:
+- **A Figma MCP server** — optional. Figma runs two. The **remote** one, which Figma's official plugin connects, can both read and write, so it is the one you want if you expect variables written into your file. The **local Dev Mode** server that Figma Desktop runs is read-only. Without either, everything still works: you paste token values and get text and code back to apply yourself.
 
-  ```
-  /plugin marketplace add anthropics/claude-plugins
-  /plugin install figma@claude-plugins
-  ```
+## Connecting
 
-  Figma runs two servers. The **remote** one (`mcp.figma.com`, what the plugin above installs) can both read and write, so it is the one you want if you expect variables written into your file. The **local Dev Mode** server that Figma Desktop binds is read-only.
+On first use Claude asks to connect the `design-systems-surf` server. It opens a browser, you enter **the email address you bought with**, and confirm the code sent to it. That is the whole setup.
 
-  Without either, everything still works: you paste token values and get text and code back to apply yourself.
-
-## Install
-
-```
-/plugin marketplace add dzeya-ou/dss-claude-plugin
-/plugin install design-systems-surf@dss-claude-plugin
-```
-
-On first use Claude will ask to connect the `design-systems-surf` server. It opens a browser, you enter **the email address you bought with**, and confirm the code sent to it. That is the whole setup — no API keys, no configuration files.
+The plugin runs nothing on your machine, and that server is the only one it adds. The server receives what a task needs: the design system or document to read, the changes you ask for and, with a change, your request in your own words, which the system's chat in the cabinet shows above it. The methodology and the tools live there, so they stay up to date on their own.
 
 If you own individual products rather than the Stack or Pro, you get exactly those. Everything else reports that you are not entitled to it, rather than guessing.
 
@@ -41,13 +23,13 @@ If you own individual products rather than the Stack or Pro, you get exactly tho
 Ask in your own words.
 
 **Your design system** (DSS Pro)
-- *"Build this settings screen with our design system"* — reads the system's AGENTS.md and builds with its tokens
+- *"Build this settings screen with our design system"* — reads what each token is for and builds with them
 - *"Make our primary color #0057FF and fix whatever that breaks"* — changes the draft with the editor's engine and reports the checks before and after
 - *"Create a design system for our banking app"* — a new system in your cabinet, set up from your brand inputs
 - *"Audit our system"* — blockers, warnings, contrast and AI-readiness gaps, with the most important fix named
 - *"Is it safe to change our base radius from 8 to 12?"* — what would move and which checks would fire, before you change it
 - *"Explain our color system to the engineering team"* — a briefing built from the real tokens
-- *"Export our tokens as CSS"* — AGENTS.md, CSS, DTCG or a Markdown spec, from the draft or a published version
+- *"Export our tokens as CSS"* — CSS, DTCG, a Markdown spec or a guide for coding agents, from the draft or a published version
 
 **Figma**
 - *"Put our design system into Figma"* — writes it as variables (collections, modes, aliases) after you confirm
@@ -84,37 +66,9 @@ Ask in your own words.
 
 **Something says you are not entitled.** Expected if you bought individual products — each Foundation layer is sold separately, and so is Design System Goals.
 
-**Figma writes fail.** The local Dev Mode server cannot write — it exposes read tools only. Writing tokens into a file needs the remote Figma server (`mcp.figma.com`), which is what the official Figma plugin installs. Without any Figma server the plugin falls back to pasted values automatically, so nothing is blocked, it just becomes manual.
+**Figma writes fail.** The local Dev Mode server cannot write — it exposes read tools only. Writing tokens into a file needs the remote Figma server, the one Figma's official plugin connects. Without any Figma server the plugin falls back to pasted values automatically, so nothing is blocked, it just becomes manual.
 
 **Answers look generic.** They should never be. If the plugin answers a methodology question without loading the documentation first, that is a bug — please report it.
-
-## Approval prompts
-
-Claude Code asks before each tool call, and the plugin needs nothing more than that. If the prompts for reading get repetitive, you can approve these read-only tools in `~/.claude/settings.json` — optional, and the tools that change a design system still ask every time:
-
-```json
-{
-  "permissions": {
-    "allow": [
-      "mcp__plugin_design-systems-surf_design-systems-surf__list_design_systems",
-      "mcp__plugin_design-systems-surf_design-systems-surf__get_design_system",
-      "mcp__plugin_design-systems-surf_design-systems-surf__get_foundation",
-      "mcp__plugin_design-systems-surf_design-systems-surf__get_tokens",
-      "mcp__plugin_design-systems-surf_design-systems-surf__get_checks",
-      "mcp__plugin_design-systems-surf_design-systems-surf__list_knowledge",
-      "mcp__plugin_design-systems-surf_design-systems-surf__get_knowledge"
-    ]
-  }
-}
-```
-
-## Updating
-
-```
-/plugin marketplace update dss-claude-plugin
-```
-
-The methodology and the tools are served, not bundled, so they update on their own.
 
 ## Support
 
